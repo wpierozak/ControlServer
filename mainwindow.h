@@ -437,6 +437,7 @@ public:
 //                qDebug()<<"Cannot find actual label for" << edit->objectName() << ", parent: "<< edit->parentWidget()->objectName();
             }
         }
+        connect(ui->commPathSwitch, &QComboBox::currentTextChanged, &FEE, &FITelectronics::switchCommunicationPath);
 //        ui->buttonCopyActual->setIcon(this->style()->standardPixmap(QStyle::CE_ScrollBarAddLine));
 //        QApplication::style()->drawControl()
 //        ui->buttonCopyActual->setBackgroundRole(Qt::yellow);
