@@ -44,12 +44,12 @@ FORMS += \
         mainwindow.ui
 
 INCLUDEPATH += $$PWD/DIM
-LIBS += -L"$$PWD/DIM" -ldim
+LIBS += -L"C:/DIM/dim_v20r37/bin" -ldim
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
-RESOURCES += \
-        ../!images/img.qrc
+# RESOURCES += \
+#         ../!images/img.qrc

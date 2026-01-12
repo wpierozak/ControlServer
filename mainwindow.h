@@ -492,7 +492,7 @@ public:
         foreach (QLineEdit *e, editsCFDthresholdCh                ) e->setValidator(new      QIntValidator(  300, 30000, this));
         foreach (QLineEdit *e, editsADCzeroCh   + editsCFDzeroCh  ) e->setValidator(new StrictIntValidator( -500,   500, this));
         foreach (QLineEdit *e, editsADC0rangeCh + editsADC1rangeCh) e->setValidator(new StrictIntValidator(    0,  4095, this));
-
+        connect(ui->commPathSwitch, &QComboBox::currentTextChanged, &FEE, &FITelectronics::switchCommunicationPath);
 //read settings
         QString IPaddress = settings.value("IPaddress", FEE.IPaddress).toString();
         if (validIPaddressRE.exactMatch(IPaddress)) FEE.IPaddress = IPaddress;

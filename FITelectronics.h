@@ -1149,6 +1149,17 @@ public slots:
         transceive(p);
     }
 
+    void switchCommunicationPath(const QString& pathName) {
+        IPbusControlPacket p;
+        connect(&p, &IPbusControlPacket::error, this, &IPbusTarget::error);
+        if(pathName == "IPbus") {
+            p.addWordToWrite(0x102, 0x20);
+        } else if (pathName == "GBT") {
+            p.addWordToWrite(0x102,0x8);
+        }
+        transceive(p);
+    }
+
     bool TRGsyncEnabledForPM(quint8 iPM) { return 1 << iPM & TCM.act.PM_MASK_TRG(); }
 };
 
